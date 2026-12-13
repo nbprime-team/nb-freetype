@@ -15,7 +15,7 @@
 #include "nbfreetype.h"
 
 /* Where the faces live inside the image, and how long they are.  Verified in
- * toolchain/sdk/notes/NOTES-primesans.md; the sfnt header at the offset is the real
+ * toolchain/sdk/docs/PITFALLS.md; the sfnt header at the offset is the real
  * check, and nbfreetype_open() refuses anything that is not one. */
 #define ARM_FIR      "A:\\programs\\misc\\armfir.dat"
 #define BOLD_OFF     0x3F220Cu

@@ -1,5 +1,7 @@
 # nb-freetype —— 独立渲染器（FreeType 2.14 裁剪版）
 
+> ⚠️ **DeepSeek V4.1 Flash AI 生成 / 辅助创作（LCD 已人工审查，待重写）**
+
 **这是仓库里唯一的一份 FreeType 源码**（`freetype/`，来源见 `freetype/UPSTREAM.md`）。
 `nb-markdown`（排版）与 nbapp 应用都从这里取 FreeType——`nb-markdown/Makefile.prime`
 直接引用 `../nb-freetype/freetype`，不再自带副本。
@@ -109,6 +111,6 @@ if ( read_bytes < count ) { ... Invalid_Stream_Operation }
 | 字体面 | **PrimeSansFull（Regular），4,613,520 B** |
 | 模块内存 used / peak | **225,874 / 226,684 B**（loca + hmtx + 字形缓存） |
 | arena 总计 | **402,032 B**（模块映像 175 KB + 工作集 226 KB） |
-| 修复前 | 需整块 4.6 MB + 6 MB arena |
+| 对照：整块载入 | 需 4.6 MB + 6 MB arena（不可行） |
 
 即：**4.6 MB 的 Regular 面，只花 ~400 KB RAM**。

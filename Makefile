@@ -33,7 +33,7 @@ CFLAGS += -Iinclude -Ifreetype/include
 # 源文件在 src/ 下，通用编译规则不会为子目录建目录
 $(shell mkdir -p build/src)
 
-include ../nbl/module.mk
+include ../toolchain/templates/module.mk
 
 hosttest: src/nbfreetype.c
 	@echo "host test needs the SDK shim; run: make -C . hosttest"
