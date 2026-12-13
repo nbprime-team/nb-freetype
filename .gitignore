@@ -1,0 +1,8 @@
+# 构建产物：可再生产
+build/
+*.o
+*.d
+*.elf
+*.nso
+*.nbl
+*.hpappdir/
