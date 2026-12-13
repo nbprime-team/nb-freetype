@@ -1,6 +1,6 @@
 # nb-freetype —— 独立渲染器（FreeType 2.14 裁剪版）
 
-> ⚠️ **DeepSeek V4.1 Flash AI 生成 / 辅助创作（LCD 已人工审查，待重写）**
+> ⚠️ **DeepSeek V4.1 Flash AI 生成 / 辅助创作（已人工审查，待重写）**
 
 **这是仓库里唯一的一份 FreeType 源码**（`freetype/`，来源见 `freetype/UPSTREAM.md`）。
 `nb-markdown`（排版）与 nbapp 应用都从这里取 FreeType——`nb-markdown/Makefile.prime`
@@ -29,7 +29,7 @@
 ## 最小可执行演示
 
 ```bash
-make -C nb-freetype/demo        # -> demo/build/nbfreetype.hpappdir/
+nb build nbfreetype             # -> demo/build/nbfreetype.hpappdir/
 ```
 整个目录拷到 `C:\DATA\` 即可（`nb-freetype.nbl` 会一起进去）。模拟器已验证：
 画面 937 种颜色（抗锯齿字形），应用自己退出。
