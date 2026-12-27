@@ -12,6 +12,7 @@
  * The whole program is one screen and it leaves by itself.
  */
 #include <nbapp.h>
+#include <nbapp_diag.h>
 #include "nbfreetype.h"
 
 /* Where the faces live inside the image, and how long they are.  Verified in
