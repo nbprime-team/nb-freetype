@@ -6,6 +6,9 @@
 `nb-markdown`（排版）与 nbapp 应用都从这里取 FreeType——`nb-markdown/Makefile.prime`
 直接引用 `../nb-freetype/freetype`，不再自带副本。
 
+**从这里开始**：`make` 出模块 → 看「API」入口表 → 跑「最小可执行演示」；
+裁剪范围见「裁剪」，未完成项在文末，许可见最后一节。
+
 ## 产物
 
 `make` → `build/nb-freetype.nbl`（NBL2 容器，**174,000 B**：171,136 B 镜像 +
@@ -114,3 +117,9 @@ if ( read_bytes < count ) { ... Invalid_Stream_Operation }
 | 对照：整块载入 | 需 4.6 MB + 6 MB arena（不可行） |
 
 即：**4.6 MB 的 Regular 面，只花 ~400 KB RAM**。
+
+## 许可
+
+仓库级 `LICENSE` 是 MIT（`Copyright (c) 2026 Nbprime`）。`freetype/` 是上游
+FreeType 2.14 源码（来源见 `freetype/UPSTREAM.md`），按 `freetype/LICENSE.TXT`
+的 **FTL（FreeType License）或 GPLv2** 二选一分发。
