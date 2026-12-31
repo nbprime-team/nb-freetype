@@ -6,3 +6,5 @@ build/
 *.nso
 *.nbl
 *.hpappdir/
+__pycache__/
+*.pyc
