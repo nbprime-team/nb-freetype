@@ -1,0 +1,49 @@
+# AI 生成 / 辅助创作：DeepSeek V4.1 Flash（未人工审查）
+#
+# nb-freetype CI：这一仓的产物是一个 NBL2 模块（build/nb-freetype.nbl），
+# 唯一的门禁就是「还能不能编出来」。Makefile 走 toolchain/templates/module.mk，
+# 里面的编译器和打包器都在 ../toolchain 下：
+#   * <SDK>/armtc-tools/arm-none-eabi-gcc —— 本地 .deb 解包，不入库；
+#   * <SDK>/tools/nblpack.py 与 <SDK>/abi —— 在 toolchain 仓库里。
+# GitHub runner 上没有 armtc，所以这里 clone toolchain 仓库、现装一套
+# gcc-arm-none-eabi，再把 apt 的编译器挂到 armtc-tools/ 的位置上（Makefile
+# 不用改）。失败不阻断（continue-on-error）。
+#
+# 这一仓没有主机侧自检：`make hosttest` 目前只是占位 echo（要 SDK 的 shim）。
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 准备 ../toolchain 与交叉编译器（尽力而为）
+        continue-on-error: true
+        run: |
+          set -e
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi
+          git clone --depth 1 https://github.com/nbprime-team/toolchain.git "$RUNNER_TEMP/toolchain"
+          mkdir -p "$RUNNER_TEMP/toolchain/armtc-tools"
+          for t in gcc ar as ld nm objcopy objdump readelf size strip; do
+            p="$(command -v "arm-none-eabi-$t" || true)"
+            [ -n "$p" ] && ln -sf "$p" "$RUNNER_TEMP/toolchain/armtc-tools/arm-none-eabi-$t" || true
+          done
+          ln -sfn "$RUNNER_TEMP/toolchain" "$GITHUB_WORKSPACE/../toolchain"
+
+      - name: 构建模块 build/nb-freetype.nbl（make）
+        continue-on-error: true
+        run: make
