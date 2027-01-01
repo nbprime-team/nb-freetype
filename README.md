@@ -1,6 +1,6 @@
 # nb-freetype —— 独立渲染器（FreeType 2.14 裁剪版）
 
-> ⚠️ **AI 生成 / 辅助创作：DeepSeek V4.1 Flash（未人工审查）**
+> ⚠️ **AI 生成 / 辅助创作：DeepSeek V4.1 Flash（已人工审查）**
 
 以 NBL2 模块装载（不链进应用），字体面由调用方提供——例如固件自带的
 `A:\programs\misc\armfir.dat` 或任意 TrueType 文件。**不随应用分发字体数据**。
